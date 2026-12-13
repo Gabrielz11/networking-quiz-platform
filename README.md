@@ -1,4 +1,6 @@
-# Lumina LMS — Plataforma Educacional Adaptativa para IPv6
+# Lumina LMS
+
+**Plataforma de aprendizagem adaptativa com IA generativa, RAG e avaliações inteligentes.**
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=next.js&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
@@ -9,118 +11,128 @@
 ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-> **Trabalho de Conclusão de Curso (TCC)** — Plataforma web de ensino-aprendizagem que utiliza Inteligência Artificial Generativa e Retrieval-Augmented Generation (RAG) para oferecer quizzes adaptativos sobre redes de computadores com foco em IPv6.
+> Software independente de tecnologia educacional (EdTech), com foco inicial em redes de computadores e no protocolo IPv6.
 
----
+## Visão geral
 
-## 📋 Sobre o Projeto
+O **Lumina LMS** (Learning Management System) é uma plataforma web que integra gestão de conteúdo educacional, inteligência artificial generativa e avaliações adaptativas para personalizar a experiência de aprendizagem.
 
-O **Lumina LMS** é uma plataforma educacional que combina **quizzes adaptativos**, **inteligência artificial generativa** e um pipeline de **RAG (Retrieval-Augmented Generation)** para criar uma experiência de aprendizado personalizada no ensino de **redes de computadores**, com ênfase no protocolo **IPv6**.
+A plataforma transforma documentos de referência em uma base de conhecimento consultável por meio de **Retrieval-Augmented Generation (RAG)**. A partir dessa base, gera módulos de estudo, questões contextualizadas e explicações personalizadas, ajustando a dificuldade das avaliações de acordo com o desempenho de cada usuário.
 
-O sistema permite que professores façam upload de materiais didáticos (PDFs e TXTs), e a IA gera conteúdo pedagógico e questões de quiz fundamentadas nesses documentos — reduzindo significativamente o risco de alucinações (informações falsas geradas pela IA). Para os alunos, a plataforma ajusta automaticamente o nível de dificuldade das questões com base no desempenho individual, oferecendo explicações personalizadas em tempo real após cada resposta.
+Seu domínio inicial é o ensino de redes de computadores, com ênfase em IPv6. A organização modular do software oferece uma base para futuras aplicações em outros domínios de conhecimento e treinamento técnico.
 
----
+## Proposta de valor
 
-## 🔍 O Problema
+O Lumina LMS foi concebido para enfrentar quatro limitações comuns em ambientes digitais de aprendizagem:
 
-O ensino de redes de computadores, em particular do protocolo **IPv6**, enfrenta desafios significativos no contexto educacional brasileiro:
+| Desafio | Abordagem do Lumina LMS |
+| --- | --- |
+| Conteúdo de estudo disperso ou desatualizado | Centralização de materiais de referência e geração de módulos contextualizados. |
+| Avaliações com dificuldade fixa | Progressão dinâmica em função do desempenho individual. |
+| Feedback limitado a acertos e erros | Explicações pedagógicas geradas em tempo real. |
+| Respostas de IA sem fundamentação documental | Recuperação de trechos relevantes antes da geração de conteúdo, para mitigar o risco de alucinações. |
 
-### Escassez de Materiais Didáticos Específicos
-Embora o IPv6 tenha sido padronizado há décadas (RFC 2460, 1998; atualizado pela RFC 8200, 2017), grande parte do material didático disponível ainda foca predominantemente no IPv4. Isso cria uma lacuna na formação de estudantes de cursos de tecnologia, que frequentemente chegam ao mercado de trabalho sem domínio adequado do protocolo que será o padrão da internet atual e futura.
+### Casos de uso
 
-### Avaliações Estáticas e Genéricas
-Os métodos tradicionais de avaliação em plataformas de ensino online geralmente utilizam bancos de questões fixos, que não se adaptam ao nível de conhecimento do aluno. Um estudante que domina conceitos básicos é forçado a responder questões triviais, enquanto outro com dificuldades pode ser confrontado com perguntas acima do seu nível — ambos os cenários prejudicam o engajamento e a efetividade do aprendizado.
+- Aprendizagem individual de redes de computadores e IPv6.
+- Apoio a instrutores e professores na preparação de conteúdo e avaliações.
+- Treinamentos técnicos estruturados a partir de materiais de referência.
+- Potencial extensão a programas de capacitação profissional e educação corporativa, mediante adaptação e validação do produto.
 
-### Falta de Personalização no Feedback
-Em turmas numerosas, professores têm dificuldade em oferecer explicações individualizadas. O feedback após uma avaliação é tipicamente limitado a "correto" ou "incorreto", sem esclarecer o raciocínio por trás da resposta ou indicar caminhos de estudo para melhorar.
+## Funcionalidades
 
-### Risco de Alucinações em Conteúdos Gerados por IA
-Plataformas que utilizam Modelos de Linguagem (LLMs) para gerar conteúdo educacional sem ancoragem em fontes confiáveis correm o risco de apresentar informações fabricadas (alucinações). Em um domínio técnico como redes de computadores, onde a precisão é crítica (endereços, cabeçalhos, protocolos), uma informação incorreta pode comprometer a formação do aluno.
+### Ambiente de aprendizagem
 
----
+| Funcionalidade | Descrição |
+| --- | --- |
+| Quiz adaptativo | Avaliações com três níveis de dificuldade, ajustados conforme o desempenho do usuário. |
+| Tutor inteligente | Explicações contextualizadas por IA, transmitidas via streaming após cada resposta. |
+| Persistência de sessões | Retomada de avaliações com preservação de progresso, pontuação e dificuldade. |
+| Módulos de estudo | Conteúdo gerado a partir dos documentos associados ao módulo. |
 
-## 🎯 Objetivo
+### Ambiente de gestão de conteúdo
 
-### Objetivo Geral
+| Funcionalidade | Descrição |
+| --- | --- |
+| Dashboard de gestão | Acompanhamento do desempenho dos alunos e métricas de utilização da IA, com acesso baseado em papéis. |
+| Ingestão de documentos | Upload de PDFs e TXTs com processamento assíncrono por BullMQ. |
+| Geração de conteúdo com RAG | Criação de módulos com contexto recuperado da base documental. |
+| Geração de questões em lote | Criação de bancos de questões por meio do `BatchQuizGenerationService`. |
+| Gestão de módulos | Criação, consulta, edição e exclusão de módulos de aprendizagem. |
 
-Desenvolver uma plataforma web de ensino-aprendizagem adaptativo voltada ao protocolo IPv6, que utilize técnicas de **Inteligência Artificial Generativa** com **Retrieval-Augmented Generation (RAG)** para produzir conteúdo educacional fundamentado em materiais didáticos fornecidos por professores, avaliações adaptativas e feedback pedagógico personalizado em tempo real.
+A aplicação mantém os papéis técnicos `STUDENT` e `TEACHER` para separar as permissões de aprendizagem e gestão de conteúdo.
 
-### Objetivos Específicos
+## Engenharia de inteligência artificial
 
-1. **Implementar um pipeline de RAG** que processe documentos didáticos enviados pelo professor (PDFs e TXTs), realizando extração de texto, fragmentação semântica (chunking), geração de embeddings vetoriais e indexação em banco de dados vetorial (pgvector), permitindo buscas por similaridade semântica.
+### Pipeline de Retrieval-Augmented Generation (RAG)
 
-2. **Desenvolver um motor de quiz adaptativo** que ajuste dinamicamente o nível de dificuldade das questões (Fácil → Médio → Difícil) com base no desempenho imediato do aluno, utilizando regras de progressão configuráveis.
+O mecanismo RAG recupera informações da base documental antes de construir os prompts enviados ao modelo de linguagem. Essa abordagem permite contextualizar a geração sem depender exclusivamente do conhecimento interno do LLM.
 
-3. **Integrar um tutor IA** capaz de fornecer explicações pedagógicas personalizadas em tempo real (via streaming), fundamentadas no conteúdo dos materiais didáticos e no contexto da questão respondida.
-
-4. **Projetar uma arquitetura de alta disponibilidade** com suporte a múltiplos provedores de IA (Google Gemini como primário, Groq/Llama como fallback), garantindo resiliência e continuidade do serviço.
-
-5. **Garantir a segurança e integridade do sistema** por meio de autenticação baseada em papéis (RBAC), validação de entradas via Zod, mecanismos anti-TOCTOU, idempotência de operações e rate limiting.
-
----
-
-## 💡 Solução Proposta
-
-O Lumina LMS aborda os problemas identificados por meio de três pilares tecnológicos integrados:
-
-### Pilar 1 — RAG (Retrieval-Augmented Generation)
-
-O RAG é uma técnica que estende as capacidades de um Modelo de Linguagem ao permitir que ele consulte uma **base de conhecimento externa** antes de gerar uma resposta. Em vez de depender apenas do conhecimento adquirido durante o treinamento da IA, o sistema busca trechos relevantes nos documentos enviados pelo professor e os fornece como contexto.
-
-**Como funciona no Lumina LMS:**
-
-```
-Upload de PDF/TXT pelo professor
-    → Extração de texto (pdf-parse)
-    → Fragmentação em chunks (1200 tokens, 200 de sobreposição)
-    → Geração de embeddings vetoriais (OpenAI text-embedding-3-small, 1536 dimensões)
-    → Indexação no PostgreSQL via pgvector (índice HNSW, similaridade cosine)
-
-Geração de conteúdo do módulo:
-    → Busca vetorial (top-20 chunks mais relevantes)
-    → Re-ranking com Cohere (seleciona top-5)
-    → Prompt contextualizado com metadados (fonte, seção, relevância %)
-    → Gemini 2.5 Flash gera conteúdo em Markdown estruturado
-    → Conteúdo salvo no módulo
-
-Quiz do aluno:
-    → Embedding da questão atual → busca cosine → top-K chunks relevantes
-    → Chunks injetados no prompt de geração da próxima questão
+```mermaid
+flowchart TD
+    A[Upload PDF ou TXT] --> B[Fila de ingestão BullMQ]
+    B --> C[Extração de texto]
+    C --> D[Chunking]
+    D --> E[Embeddings OpenAI]
+    E --> F[(PostgreSQL + pgvector)]
+    G[Solicitação de geração] --> H[Busca vetorial]
+    F --> H
+    H --> I[Re-ranking opcional]
+    I --> J[Prompt contextualizado]
+    J --> K[LLM Router]
+    K --> L[Conteúdo, questões e explicações]
 ```
 
-**Resultado:** O conteúdo gerado é **ancorado (grounded)** nos materiais oficiais da disciplina, reduzindo significativamente o risco de alucinações.
+| Parâmetro | Configuração documentada |
+| --- | --- |
+| Tamanho do chunk | 1.200 tokens |
+| Sobreposição | 200 tokens |
+| Modelo de embeddings | `text-embedding-3-small` |
+| Dimensão vetorial | 1.536 |
+| Índice vetorial | HNSW |
+| Métrica de busca | Similaridade cosseno |
+| Recuperação inicial | 20 chunks |
+| Contexto final | 5 chunks |
+| Re-ranking | Cohere (opcional) |
 
-### Pilar 2 — Quiz Adaptativo (Motor de Dificuldade Dinâmica v3.0)
+Na geração de módulos, os trechos recuperados são incorporados ao prompt junto a metadados de origem, seção e relevância. No quiz, o contexto é recuperado em função da questão e utilizado na geração das próximas perguntas.
 
-Diferente de quizzes tradicionais com questões fixas, o Lumina LMS ajusta a dificuldade em tempo real:
+O uso de RAG reduz a dependência do conhecimento interno dos modelos, mas não elimina a possibilidade de erros ou informações incorretas. Conteúdos técnicos gerados por IA devem ser revisados quando utilizados em contextos de avaliação ou capacitação formal.
 
-| Evento | Ação do Sistema |
-| :--- | :--- |
-| Aluno **acerta** uma questão | Sobe o nível de dificuldade (ex: Fácil → Médio) |
-| Aluno **erra** pela 1ª vez no nível | Mantém o nível atual (reforço) |
-| Aluno **erra** pela 2ª vez consecutiva no mesmo nível | Desce o nível de dificuldade (ex: Médio → Fácil) |
+### Motor de avaliações adaptativas
 
-**Exemplo de fluxo:**
+O motor de progressão v3.0 utiliza regras de negócio determinísticas para ajustar a dificuldade das questões, independentemente do modelo de linguagem.
 
+| Evento | Comportamento |
+| --- | --- |
+| Resposta correta | Avança um nível, respeitando o limite máximo. |
+| Primeiro erro no nível atual | Mantém a dificuldade para reforço. |
+| Dois erros consecutivos no mesmo nível | Reduz um nível, respeitando o limite mínimo. |
+
+```text
+Q1  FÁCIL    → acerto → MÉDIO
+Q2  MÉDIO    → erro   → MÉDIO
+Q3  MÉDIO    → erro   → FÁCIL
+Q4  FÁCIL    → acerto → MÉDIO
+Q5  MÉDIO    → acerto → DIFÍCIL
 ```
-Q1: FÁCIL     → Acertou → Próxima: MÉDIO
-Q2: MÉDIO     → Errou   → Próxima: MÉDIO (mantém, 1º erro)
-Q3: MÉDIO     → Errou   → Próxima: FÁCIL (caiu, 2 erros consecutivos)
-Q4: FÁCIL     → Acertou → Próxima: MÉDIO
-Q5: MÉDIO     → Acertou → Próxima: DIFÍCIL
-```
 
-Cada sessão de quiz é composta por **10 questões**, e o progresso é persistido — se o aluno fechar o navegador, ele retoma exatamente de onde parou.
+Cada sessão contém 10 questões e tem seu estado persistido. A pontuação também conta com um serviço de cálculo por janela deslizante de quatro sessões.
 
-### Pilar 3 — Tutor IA com Explicações em Tempo Real
+### Tutor de IA em tempo real
 
-Após cada resposta do aluno, a plataforma gera uma explicação pedagógica personalizada em **streaming** (resposta progressiva, palavra por palavra), fundamentada no conteúdo do módulo e nos chunks relevantes do RAG. A IA atua como um **tutor socrático**, explicando o raciocínio correto sem simplesmente revelar a resposta.
+Após a submissão de uma resposta, o serviço de explicações utiliza o contexto do módulo e os fragmentos relevantes da base documental para gerar feedback pedagógico em streaming. O objetivo é explicar o raciocínio associado à questão, não apenas indicar a resposta correta.
 
----
+### Resiliência e eficiência da integração com IA
 
-## 🏗️ Arquitetura do Sistema
+- Roteamento de solicitações entre Google Gemini e Groq/Llama, com fallback, retry e backoff exponencial.
+- Cache em dois níveis: correspondência exata em Redis e similaridade semântica via pgvector (limiar documentado de 0,92).
+- Processamento de documentos em filas assíncronas, separando a ingestão das solicitações interativas.
+- Métricas de uso dos serviços de IA disponíveis no dashboard de gestão.
 
-O Lumina LMS utiliza uma arquitetura Full-Stack moderna com forte separação de responsabilidades:
+## Arquitetura
+
+A aplicação utiliza uma arquitetura full-stack organizada em camadas de apresentação, serviços de domínio, integração com IA, persistência e processamento assíncrono.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -163,7 +175,7 @@ O Lumina LMS utiliza uma arquitetura Full-Stack moderna com forte separação de
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Componentes do Pipeline RAG
+### Componentes do pipeline RAG
 
 | Etapa | Serviço | Descrição |
 | :--- | :--- | :--- |
@@ -174,9 +186,7 @@ O Lumina LMS utiliza uma arquitetura Full-Stack moderna com forte separação de
 | Prévia sem RAG | `ModuleContentPreviewService` | Gera prévia do conteúdo (sem fontes) |
 | Contexto de Quiz | `QuizContextService` | Recupera chunks relevantes para a questão |
 
----
-
-## ⚙️ Tech Stack
+## Stack tecnológica
 
 | Camada | Tecnologia | Propósito |
 | :--- | :--- | :--- |
@@ -186,39 +196,30 @@ O Lumina LMS utiliza uma arquitetura Full-Stack moderna com forte separação de
 | **ORM** | Prisma 6 | Mapeamento objeto-relacional e migrations |
 | **Autenticação** | NextAuth v5 (beta) — JWT + RBAC | Controle de acesso por papéis (STUDENT/TEACHER) |
 | **IA Primária** | Google Gemini (`gemini-2.5-flash`) | Geração de conteúdo, questões e explicações |
-| **IA Fallback** | Groq (`llama-3.3-70b-versatile`) | Redundância com retry e backoff exponencial |
+| **IA Fallback** | Groq (`llama-3.3-70b-versatile`) | Fallback com retry e backoff exponencial |
 | **Embeddings** | OpenAI (`text-embedding-3-small`, 1536d) | Vetorização semântica dos documentos |
 | **Fila Assíncrona** | BullMQ + Redis 7 | Processamento de PDFs em background |
 | **Cache Semântico** | Redis (hash exato) + pgvector (cosine ≥ 0.92) | Cache de respostas da IA em dois níveis |
 | **Parsing de Documentos** | pdf-parse + tiktoken | Extração de texto e contagem de tokens |
 | **Validação** | Zod 4 | Validação de schemas em tempo de execução |
 
----
+## Segurança e integridade de dados
 
-## 🧩 Funcionalidades
+A arquitetura inclui os seguintes controles de segurança e integridade:
 
-### Para o Aluno
-
-| Funcionalidade | Descrição |
+| Mecanismo | Descrição |
 | :--- | :--- |
-| **Quiz Adaptativo** | Motor de dificuldade dinâmica com 3 níveis (Fácil → Médio → Difícil). Acerto sobe de nível; 2 erros consecutivos descem. |
-| **Tutor IA em Tempo Real** | Explicações pedagógicas geradas por IA via streaming após cada resposta, fundamentadas no material didático. |
-| **Persistência de Sessão** | O quiz pode ser pausado e retomado preservando todo o progresso, nível atual e pontuação. |
-| **Conteúdo Fundamentado** | Módulos de estudo gerados a partir de materiais reais enviados pelo professor (RAG), reduzindo alucinações. |
+| **RBAC** | `requireRole("TEACHER")` em rotas de professor; `requireUser()` nas de aluno. |
+| **Validação Zod** | Entradas de API são validadas por schemas Zod antes do processamento. |
+| **Anti-Trapaça** | O gabarito (`correctOptionIndex`) nunca é enviado ao cliente — a verificação ocorre no servidor. |
+| **Anti-TOCTOU** | `updateMany({ where: { studentAnswer: null } })` protege contra submissões duplicadas por questão. |
+| **Sessão Única** | Índice parcial único `QuizSession_active_unique` no PostgreSQL restringe a uma sessão ativa por aluno/módulo. |
+| **Rate Limiting** | Sliding window no Redis com membro único por requisição (sem subcontagem). |
+| **Senhas** | Hasheadas com bcrypt (10 rounds). Mínimo de 8 caracteres exigido. |
+| **Erros Seguros** | Mensagens ao cliente são genéricas; detalhes técnicos são registrados apenas no logger do servidor. |
+| **Idempotência** | Mecanismo de lock via Redis reduz o risco de processamento duplicado em operações críticas. |
 
-### Para o Professor
-
-| Funcionalidade | Descrição |
-| :--- | :--- |
-| **Dashboard Administrativo** | Painel com RBAC — somente professores acessam. Inclui analytics de alunos e métricas de uso da IA. |
-| **Upload de Materiais** | Envio de PDFs e TXTs processados por pipeline de ingestão assíncrona (BullMQ). |
-| **Geração de Conteúdo com RAG** | Conteúdo pedagógico gerado pela IA e ancorado nos materiais enviados (pgvector + Gemini). |
-| **Geração de Questões em Lote** | Banco de questões criado automaticamente pela IA via `BatchQuizGenerationService`. |
-| **CRUD de Módulos** | Criação, edição, visualização e exclusão completa de módulos de estudo. |
-
----
-
-## 📂 Estrutura do Projeto
+## Estrutura do repositório
 
 ```
 src/
@@ -262,42 +263,23 @@ prisma/
 └── migrations/                     # Migrations SQL (pgvector, índices parciais)
 ```
 
----
-
-## 🛡️ Segurança
-
-O sistema implementa múltiplas camadas de proteção:
-
-| Mecanismo | Descrição |
-| :--- | :--- |
-| **RBAC** | `requireRole("TEACHER")` em rotas de professor; `requireUser()` nas de aluno. |
-| **Validação Zod** | Todas as entradas de API são validadas por schemas Zod antes do processamento. |
-| **Anti-Trapaça** | O gabarito (`correctOptionIndex`) nunca é enviado ao cliente — a verificação ocorre no servidor. |
-| **Anti-TOCTOU** | `updateMany({ where: { studentAnswer: null } })` impede resposta duplicada por questão. |
-| **Sessão Única** | Índice parcial único `QuizSession_active_unique` no PostgreSQL garante uma sessão ativa por aluno/módulo. |
-| **Rate Limiting** | Sliding window no Redis com membro único por requisição (sem subcontagem). |
-| **Senhas** | Hasheadas com bcrypt (10 rounds). Mínimo de 8 caracteres exigido. |
-| **Erros Seguros** | Mensagens ao cliente são genéricas; detalhes técnicos são registrados apenas no logger do servidor. |
-| **Idempotência** | Mecanismo de lock via Redis impede processamento duplicado de operações críticas. |
-
----
-
-## 🚀 Como Executar
+## Instalação e execução local
 
 ### Pré-requisitos
 
-- **Node.js** v18 ou superior
+- **Node.js** em versão compatível com Next.js 16 (consulte também os requisitos do `package.json`)
 - **Docker** e **Docker Compose**
-- Chaves de API: Google Gemini, Groq, OpenAI (para embeddings)
+- Chaves de API: Google Gemini, Groq e OpenAI (embeddings)
+- Chave da Cohere, caso o re-ranking seja utilizado
 
-### 1. Clonar o Repositório
+### 1. Clonar o repositório
 
 ```bash
 git clone https://github.com/Gabrielz11/networking-quiz-platform.git
 cd networking-quiz-platform
 ```
 
-### 2. Configurar Variáveis de Ambiente
+### 2. Configurar variáveis de ambiente
 
 Copie o arquivo de exemplo e preencha com suas chaves:
 
@@ -309,7 +291,7 @@ As principais variáveis são:
 
 ```env
 # Banco de Dados
-DATABASE_URL="postgresql://admin:password123@localhost:5432/lumina_lms?schema=public"
+DATABASE_URL="postgresql://admin:<senha-local>@localhost:5432/lumina_lms?schema=public"
 
 # Autenticação
 NEXTAUTH_SECRET="<gere com: openssl rand -base64 32>"
@@ -341,7 +323,7 @@ UPLOAD_DIR="./storage/uploads"
 COHERE_API_KEY="..."
 ```
 
-### 3. Instalar e Executar
+### 3. Instalar e executar
 
 ```bash
 # Instalar dependências
@@ -360,9 +342,17 @@ npx prisma generate
 npm run dev
 ```
 
-A aplicação estará disponível em **http://localhost:3000**.
+Em outro terminal, inicie o worker responsável pelo processamento assíncrono dos documentos:
 
-### Comandos Úteis
+```bash
+npm run worker
+```
+
+A aplicação estará disponível em [http://localhost:3000](http://localhost:3000).
+
+> Os valores acima são exemplos para desenvolvimento local. Não reutilize credenciais de exemplo em produção e não versione o arquivo `.env`.
+
+### Comandos úteis
 
 | Comando | Descrição |
 | :--- | :--- |
@@ -375,9 +365,7 @@ A aplicação estará disponível em **http://localhost:3000**.
 | `npx prisma studio` | Abre a interface visual do banco de dados |
 | `npx prisma migrate dev` | Aplica migrations pendentes |
 
----
-
-## 🔌 API Routes
+## Endpoints da API
 
 | Rota | Método | Auth | Descrição |
 | :--- | :--- | :--- | :--- |
@@ -385,7 +373,7 @@ A aplicação estará disponível em **http://localhost:3000**.
 | `/api/quiz/session/start` | POST | Aluno | Cria ou retoma sessão de quiz |
 | `/api/quiz/generate-question` | POST | Aluno | Gera próxima questão adaptativa (RAG + IA) |
 | `/api/quiz/answer` | POST | Aluno | Submete resposta (atômico, anti-TOCTOU) |
-| `/api/quiz/session/cleanup` | POST | — | Purga sessões antigas |
+| `/api/quiz/session/cleanup` | POST | Não especificada | Remove sessões antigas |
 | `/api/explain` | POST | Aluno | Streaming de explicação pedagógica |
 | `/api/generate-questions` | POST | Professor | Gera banco de questões por IA |
 | `/api/generate-content` | POST | Professor | Gera prévia de conteúdo (sem RAG) |
@@ -396,32 +384,28 @@ A aplicação estará disponível em **http://localhost:3000**.
 | `/api/dashboard/ai-metrics` | GET | Professor | Métricas de uso da IA |
 | `/api/dashboard/analytics` | GET | Professor | Estatísticas gerais da plataforma |
 
----
+## Considerações para implantação
 
-## 📚 Glossário
+As instruções deste README descrevem a execução local. Antes de uma implantação em produção, é necessário avaliar a configuração de autenticação, autorização de endpoints administrativos e de manutenção, gestão de segredos, limites de upload, backups, persistência de arquivos, observabilidade, custos dos provedores de IA e tratamento de dados dos usuários.
 
-| Termo | Definição |
-| :--- | :--- |
-| **RAG** | *Retrieval-Augmented Generation* — Técnica que combina busca em base de conhecimento com geração por IA, ancorando as respostas em documentos reais. |
-| **LLM** | *Large Language Model* — Modelo de linguagem de grande escala treinado em volumes massivos de texto (ex: Gemini, Llama). |
-| **Embedding** | Representação numérica (vetor) do significado semântico de um texto. Textos similares geram vetores próximos no espaço vetorial. |
-| **Chunk** | Fragmento pequeno de um documento, criado durante o processo de chunking para respeitar os limites de contexto da IA. |
-| **pgvector** | Extensão do PostgreSQL que permite armazenar e buscar vetores por similaridade, eliminando a necessidade de bancos vetoriais externos. |
-| **Similaridade Cosine** | Métrica matemática usada para medir o quão semanticamente similares são dois textos com base no ângulo entre seus vetores. |
-| **Alucinação** | Fenômeno em que a IA gera informações falsas ou inventadas com aparência de veracidade. O RAG mitiga este problema. |
-| **RBAC** | *Role-Based Access Control* — Modelo de controle de acesso baseado em papéis (ex: STUDENT, TEACHER). |
-| **TOCTOU** | *Time-of-Check to Time-of-Use* — Classe de vulnerabilidade onde o estado muda entre a verificação e a ação. |
-| **BullMQ** | Biblioteca de filas para Node.js baseada em Redis, usada para processamento assíncrono de tarefas pesadas. |
-| **Fallback** | Mecanismo de redundância que aciona um provedor alternativo quando o primário falha. |
-| **Streaming** | Técnica de transmissão progressiva da resposta da IA (token por token), proporcionando feedback imediato ao usuário. |
-| **HNSW** | *Hierarchical Navigable Small World* — Algoritmo de indexação para busca aproximada de vizinhos mais próximos em espaços vetoriais. |
+A disponibilidade dos modelos e os requisitos de runtime devem ser conferidos de acordo com a configuração do repositório e dos respectivos provedores. A existência de fallback entre modelos não representa, por si só, uma garantia de alta disponibilidade da aplicação.
 
----
+## Roadmap
 
-## 📄 Licença
+Possíveis evoluções do produto, ainda não apresentadas como funcionalidades disponíveis:
 
-Este projeto foi desenvolvido como **Trabalho de Conclusão de Curso (TCC)** para fins acadêmicos.
+- Expansão para outros domínios de conhecimento e trilhas de aprendizagem.
+- Avaliação sistemática da qualidade da recuperação e da geração de conteúdo.
+- Ampliação de testes automatizados, observabilidade e métricas operacionais.
+- Preparação de infraestrutura e documentação para implantação em produção.
+- Evolução de relatórios de aprendizagem e ferramentas de gestão de conteúdo.
 
----
+## Licença e uso
 
-> Desenvolvido por **Gabriel** — 2026
+A licença de distribuição do software ainda não está especificada neste README. Consulte os termos aplicáveis ao repositório antes de utilizar, modificar ou redistribuir o código.
+
+## Autor
+
+**Gabriel Aires** — Desenvolvimento de software independente, 2026.
+
+[GitHub](https://github.com/Gabrielz11) · [Repositório do projeto](https://github.com/Gabrielz11/networking-quiz-platform)
